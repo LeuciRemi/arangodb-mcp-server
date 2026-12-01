@@ -63,9 +63,11 @@ test("document selectors cannot redirect HTTP requests outside the allowed colle
   await service.readDocument("db", "public", "key:1");
   await service.updateDocument("db", "public", "public/key:1", "123", { value: 1 });
   await service.deleteDocument("db", "public", "public/key:1", "123");
+  // arangojs >= 10.7 percent-encodes ":" in keys; ArangoDB decodes both forms identically.
+  // Decoding keeps the check strict: an encoded "/" would surface as an extra path segment.
   assert.deepEqual(requests.map(({ method, url }) => ({
     method,
-    path: new URL(url, "http://localhost").pathname,
+    path: decodeURIComponent(new URL(url, "http://localhost").pathname),
   })), [
     { method: "GET", path: "/_db/db/_api/document/public/key:1" },
     { method: "PATCH", path: "/_db/db/_api/document/public/key:1" },
