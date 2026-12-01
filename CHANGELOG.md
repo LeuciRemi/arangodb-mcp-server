@@ -4,7 +4,8 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
-- Run the CI integration job on Node.js 26 LTS, pin GitHub Actions to commit digests, and update the development ArangoDB image to 3.12.13.
+- Run the CI integration job on Node.js 26 LTS, pin GitHub Actions to commit digests, and update the development ArangoDB image to 3.12.14.
+- Update arangojs to 10.7.0 and refresh the lock file.
 
 ## 3.0.0
 
