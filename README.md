@@ -217,7 +217,7 @@ npm audit --omit=dev
 npm run test:package
 ```
 
-The Docker integration suite starts an isolated ArangoDB 3.12 container on a random loopback port, verifies strict allowlist and read-only enforcement (including a dedicated read-only database user), tests pagination and the separate write profiles, and removes the container afterward. The package smoke test installs the generated tarball in a temporary directory and executes its binary.
+The Docker integration suite starts an isolated ArangoDB 3.12 container on a random loopback port with both database and app directories in tmpfs, verifies strict allowlist and read-only enforcement (including a dedicated read-only database user), tests pagination and the separate write profiles, and removes the container afterward. The package smoke test installs the generated tarball in a temporary directory and executes its binary.
 
 ## Publishing
 

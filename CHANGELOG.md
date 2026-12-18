@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Keep both Docker integration data directories in tmpfs to avoid leaving anonymous volumes behind.
+
 - Align the MCP client and server on 2.6.0, refresh Undici and TypeScript, and update the setup-node pin.
 - Run integration tests on ArangoDB 3.12.14 with a disposable password and a Docker-assigned loopback port. Only remove the exact container ID returned by a successful launch.
 

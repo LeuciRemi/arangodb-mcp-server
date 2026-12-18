@@ -13,6 +13,12 @@ const run = spawnSync(
     "run",
     "--rm",
     "--detach",
+    // The image declares two volumes. A forced teardown may leave anonymous
+    // volumes behind even with --rm. This fixture has no persistent state.
+    "--tmpfs",
+    "/var/lib/arangodb3:rw,nosuid,nodev",
+    "--tmpfs",
+    "/var/lib/arangodb3-apps:rw,nosuid,nodev",
     "--publish",
     "127.0.0.1::8529",
     "--env",

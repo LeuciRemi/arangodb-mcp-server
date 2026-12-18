@@ -30,7 +30,10 @@ async function launch(t, options = {}) {
       events.push("run");
       password = env.ARANGO_ROOT_PASSWORD;
       privateArgs = args.some((arg) => arg.includes("PASSWORD=") || (password && arg.includes(password)));
-      const expected = ["run", "--rm", "--detach", "--publish", "127.0.0.1::8529",
+      const expected = ["run", "--rm", "--detach",
+        "--tmpfs", "/var/lib/arangodb3:rw,nosuid,nodev",
+        "--tmpfs", "/var/lib/arangodb3-apps:rw,nosuid,nodev",
+        "--publish", "127.0.0.1::8529",
         "--env", "ARANGO_ROOT_PASSWORD", image];
       if (!image || args.join(" ") !== expected.join(" ")) events.push("unexpected run options");
       if (!password || password === "inherited") events.push("missing test password");
