@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Align the MCP client and server on 2.6.0, refresh Undici and TypeScript, and update the setup-node pin.
+- Run integration tests on ArangoDB 3.12.14 with a disposable password and a Docker-assigned loopback port. Only remove the exact container ID returned by a successful launch.
+
 - Run the CI integration job on Node.js 26 LTS, pin GitHub Actions to commit digests, and update the development ArangoDB image to 3.12.14.
 - Update arangojs to 10.7.0 and refresh the lock file.
 
