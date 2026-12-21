@@ -14,7 +14,7 @@ const children = [
     "npx",
     [
       "--yes",
-      "@modelcontextprotocol/inspector@2.12.0",
+      "@modelcontextprotocol/inspector@2.20.0",
       // Inspector 2 does not forward the parent environment to the server.
       "-e",
       "ARANGO_URL=http://127.0.0.1:18529",

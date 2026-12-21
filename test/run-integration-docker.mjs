@@ -1,6 +1,11 @@
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
+import { readFileSync } from "node:fs";
 
+// dev/Dockerfile is the only place that pins the ArangoDB version.
+const image = readFileSync(new URL("../dev/Dockerfile", import.meta.url), "utf8")
+  .match(/^FROM (arangodb:\d+\.\d+\.\d+)$/m)?.[1];
+if (!image) throw new Error("dev/Dockerfile does not pin an ArangoDB release");
 const testEnvironment = Object.fromEntries(
   Object.entries(process.env).filter(([name]) => !name.startsWith("ARANGO_")),
 );
@@ -23,7 +28,7 @@ const run = spawnSync(
     "127.0.0.1::8529",
     "--env",
     "ARANGO_ROOT_PASSWORD",
-    "arangodb:3.12.14",
+    image,
   ],
   { encoding: "utf8", timeout: 180_000, env: { ...testEnvironment, ARANGO_ROOT_PASSWORD: password } },
 );

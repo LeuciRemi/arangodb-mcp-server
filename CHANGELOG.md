@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Update the development and integration ArangoDB image to 3.12.15, TypeScript to 7.1.2, Undici to 8.14.1, MCP Inspector to 2.20.0, and `shell.nix` to Node.js 26. The integration runner now reads the image from `dev/Dockerfile`.
+
 - Keep both Docker integration data directories in tmpfs to avoid leaving anonymous volumes behind.
 
 - Align the MCP client and server on 2.6.0, refresh Undici and TypeScript, and update the setup-node pin.
