@@ -1,4 +1,4 @@
-FROM arangodb:3.12.14
+FROM arangodb:3.12.15
 
 # Collections that will be loaded in the databases.
 # See the readme for generation instructions.
